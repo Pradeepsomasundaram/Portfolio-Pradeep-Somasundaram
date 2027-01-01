@@ -105,7 +105,7 @@ export const Terminal = () => {
         case 'help':
           return print(HELP);
         case 'whoami':
-          return print(`${aboutData.name}\n${aboutData.tagline}\n${aboutData.roles[0]} · ${aboutData.stats.yearsExperience} years experience`);
+          return print(`${aboutData.name}\n${aboutData.tagline}\n${aboutData.roles[0]} · ${aboutData.location}`);
         case 'ls':
           if (arg === 'projects')
             return print(projectsData.map((p, i) => `${String(i + 1).padStart(2)}  ${p.id.padEnd(30)} ${p.category}`).join('\n'));

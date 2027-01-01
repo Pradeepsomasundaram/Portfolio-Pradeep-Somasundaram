@@ -1,5 +1,14 @@
 [
   {
+    "id": "claude-architect-pro",
+    "name": "Claude Certified Architect - Professional",
+    "issuer": "Anthropic",
+    "date": "Dec 2026",
+    "expires": "Dec 2027",
+    "description": "Professional certification for designing and leading enterprise-scale Claude deployments, integrations, optimization and governance.",
+    "credentialUrl": "https://www.credly.com/badges/858af7ec-41ee-4772-841e-4ab25c1dc44d"
+  },
+  {
     "id": "aws-genai-pro",
     "name": "AWS Certified Generative AI Developer - Professional",
     "issuer": "Amazon Web Services (AWS)",
@@ -28,6 +37,12 @@
     "description": "Expert-level certification covering how to plan, design, and deploy AI-powered business solutions.",
     "credentialId": "EE7263342F80C050",
     "credentialUrl": "https://learn.microsoft.com/en-us/users/pradeepsomasundaram-3112/credentials/ee7263342f80c050"
+  },
+  {
+    "id": "gcp-pde",
+    "name": "Google Cloud Professional Data Engineer",
+    "issuer": "Google Cloud",
+    "description": "Google Cloud certification for designing, building and operating data processing systems."
   },
   {
     "id": "ms-power-platform-dev",

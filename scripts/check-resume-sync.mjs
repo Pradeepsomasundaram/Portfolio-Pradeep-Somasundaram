@@ -25,8 +25,9 @@ check('Email', about.social.email, flat.toLowerCase().includes(about.social.emai
 const current = experience.find((e) => e.featured) ?? experience[0];
 check('Current employer', current.company, flat.includes(current.company));
 
-const [city] = (current.location ?? '').split(',').map((s) => s.trim());
-check('Current role location (city)', city, city ? flat.includes(city) : true);
+// A resume states where you live, which can differ from the city a job is based in.
+const [city] = (about.location ?? '').split(',').map((s) => s.trim());
+check('Home location (city)', city, city ? flat.includes(city) : true);
 
 if (findings.length === 0) {
   console.log('check-resume-sync: no mismatches found between the resume PDF and site data.');

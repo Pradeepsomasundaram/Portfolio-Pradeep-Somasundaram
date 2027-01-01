@@ -2,7 +2,8 @@ export interface Certification {
   id: string;
   name: string;
   issuer: string;
-  date: string;
+  /** Issue month. Omitted when it is not on record. */
+  date?: string;
   /** When the credential lapses, if it does (e.g. "Oct 2029"). */
   expires?: string;
   description: string;
