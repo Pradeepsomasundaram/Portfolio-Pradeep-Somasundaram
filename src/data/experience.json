@@ -26,7 +26,7 @@
     "description": "Agentic AI and MLOps lead building production data pipelines and AI workflows on GCP and Azure.",
     "achievements": [
       "Lead technical design for an enterprise automation initiative, from architecture through proof of concept",
-      "Designed a five-agent LangGraph workflow (intake, decisioning, automation, root-cause analysis, log monitoring) with explicit state, retries, and human checkpoints",
+      "Designed a proof-of-concept five-agent LangGraph workflow (intake, decisioning, automation, root-cause analysis, log monitoring) with explicit state, retries, and human checkpoints",
       "Modernized legacy SQL Server and PL/SQL workloads on GCP with BigQuery and Dataflow, supporting 10M+ records per month and cutting downstream latency by about 30% with a hybrid near-real-time and batch design to control cost",
       "Containerize services with Docker and contribute to Kubernetes/AKS deployments and Terraform-style infrastructure as code, with monitoring, validation, and exception handling so failed or anomalous loads are caught before they reach downstream users",
       "Build Medallion-style Bronze, Silver, and Gold layers, Azure workflows with Data Factory, Data Lake Storage, and Synapse, and Airflow orchestration"
