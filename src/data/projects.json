@@ -1,21 +1,144 @@
 [
   {
+    "id": "agentic-portfolio-assistant",
+    "title": "Agentic AI Portfolio Assistant (this site)",
+    "description": "A tool-using AI agent built into this portfolio. Ask it about my work and it calls real tools — searching projects, reading profile data, matching a pasted job description against my actual skills, pulling live GitHub activity — and can scroll the page or open a project for you. It runs as a serverless function with streaming answers, model fallback and rate limiting, so it stays free to run and degrades gracefully to built-in answers.",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Gemini API",
+      "Function Calling",
+      "Netlify Functions",
+      "Server-Sent Events",
+      "Playwright"
+    ],
+    "category": "AI/NLP",
+    "date": "2026-09",
+    "dateRange": "Sep 2026 - Present",
+    "githubUrl": "https://github.com/Pradeepsomasundaram/Portfolio-Pradeep-Somasundaram",
+    "demoUrl": "https://pradeepsomasundaram.netlify.app",
+    "featured": true,
+    "imageUrl": "",
+    "highlights": [
+      "Agent loop with six tools: search projects, read profile sections, match a job description against real skills, fetch live GitHub activity, scroll the page, and open a project.",
+      "Answers stream over Server-Sent Events and the chat shows each tool call as it runs, with an optional under-the-hood trace of model turns and timings.",
+      "Reliability: tries several free Gemini models in order, retries once, time-boxes every attempt, and falls back to a built-in rule-based assistant if the live model is unavailable.",
+      "Abuse and cost controls: per-visitor and daily rate limits, input and output size caps, a bounded number of tool rounds, same-origin checks, and the API key stays on the server.",
+      "Grounded by design: it is instructed to cite only data returned by its tools, and to treat visitor-supplied text as data rather than instructions.",
+      "Covered by browser tests (streaming, page control, offline fallback, formatting) and a CI workflow that runs typecheck, build, tests and a Lighthouse budget on every change."
+    ]
+  },
+  {
+    "id": "ai-trading-platform",
+    "title": "AI Trading Platform",
+    "description": "A full-stack AI trading platform: a React/TypeScript front end, Python and Node.js APIs, live market and news integrations, and alerts, driven by a multi-agent LLM system on AWS and GCP. A 7-node LangGraph agent logged 3,507 live decisions, and auditing them showed 71.3% were silent API-quota fallbacks.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Python",
+      "Node.js",
+      "LangGraph",
+      "RAG",
+      "AWS",
+      "GCP"
+    ],
+    "category": "AI/NLP",
+    "date": "2026-01",
+    "dateRange": "Jan 2026 - Sep 2026",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/stock",
+    "featured": true,
+    "highlights": [
+      "Full-stack platform: React/TypeScript front end, Python/Node.js APIs, live market and news integrations, and alerts.",
+      "Deployed a 7-node LangGraph agent that logged 3,507 live decisions; auditing them found 71.3% were silent API-quota fallbacks.",
+      "Built an evaluation harness where matched placebos erased an apparent +1.71% ten-day return and exposed 82% stated confidence against 45% wins.",
+      "The forward audit is written up as a paper (submitted to AIEI 2027), with code, tests and pre-registration materials released on Zenodo."
+    ],
+    "imageUrl": ""
+  },
+  {
+    "id": "agridroneai",
+    "title": "AgriDroneAI: Autonomous Drone Operations Agent",
+    "description": "A simulation-first, self-operating precision-agriculture drone network. A scheduled GitHub Actions autopilot runs one operating cycle a day, from reading sensors to planning safety-gated missions to auditing the result, with a kill switch and an audit trail. In simulation it kept about 99% of the crop using about 80% less water than a fixed schedule.",
+    "technologies": [
+      "Python",
+      "GitHub Actions",
+      "PX4",
+      "MAVSDK"
+    ],
+    "category": "IoT",
+    "date": "2026-10",
+    "dateRange": "Oct 2026",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/AgriDroneAI",
+    "featured": true,
+    "highlights": [
+      "Each daily cycle: read sensors, repair bad data, classify crop stress, plan collision-checked multi-drone missions, safety-gate them, act, retrain on drift, and audit.",
+      "Saved about 80% of the water in simulation while keeping about 99% of the crop, versus a fixed schedule.",
+      "Honest result: a farmer who simply reacts to the same soil sensors does about as well on yield and profit, so the value shown is automation and coverage, not better agronomy.",
+      "8 evaluation and benchmark scripts (stress model, sensor-fault recall, wind, robustness) and 220+ tests behind an 85% coverage gate; daily GitHub Actions cycles open incidents on failure.",
+      "PX4/MAVSDK adapter validated in simulation (PX4 SITL), not on real aircraft."
+    ],
+    "imageUrl": ""
+  },
+  {
+    "id": "cricket-win-probability",
+    "title": "Cricket Win Probability and Player Impact",
+    "description": "A ball-by-ball win-probability engine for men's T20 internationals, built from Cricsheet data. Separate LightGBM models for the first innings and the chase use leakage-safe pre-match Elo ratings, and each ball's change in win probability is credited to players to rate their impact. Served through a FastAPI backend and a React frontend.",
+    "technologies": [
+      "Python",
+      "LightGBM",
+      "Elo Ratings",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Recharts"
+    ],
+    "category": "Machine Learning",
+    "date": "2026-10",
+    "dateRange": "Oct 2026",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/Cricket-Win-Probability-and-Player-Impact",
+    "featured": true,
+    "highlights": [
+      "Per-innings LightGBM models with leakage-safe pre-match Elo, tested chronologically on 3,364 T20I matches (2,691 train, 673 test).",
+      "Test log loss of 0.554 (first innings) and 0.349 (chase) against a 0.693 coin-flip baseline.",
+      "Player impact: every ball's change in win probability is credited to the batter and debited from the bowler, with ratings shrunk toward the role mean.",
+      "Served through a FastAPI backend and a React, TypeScript and Recharts frontend.",
+      "Documents its own limits: no pitch, bowler-type, field-setting or toss features, and player ratings are directional rather than a ranking."
+    ],
+    "imageUrl": ""
+  },
+  {
     "id": "child-mind-institute",
     "title": "Child Mind Institute – Problematic Internet Use Analysis",
     "description": "Leveraged NLP and behavioral analytics to detect patterns in internet addiction. Developed deep learning models (BERT, LSTMs, Transformers) and created a Power BI dashboard for real-time visualization.",
-    "technologies": ["Python", "NLP", "BERT", "LSTM", "Transformers", "Power BI"],
+    "technologies": [
+      "Python",
+      "NLP",
+      "BERT",
+      "LSTM",
+      "Transformers",
+      "Power BI"
+    ],
     "category": "Machine Learning",
     "date": "2025-01",
     "dateRange": "Jan 2025 - Present",
     "githubUrl": "https://github.com/PradeepSomasundaram1512/Child-Mind-Institute-Problematic-Internet-Usage",
     "featured": true,
-    "imageUrl": "/assets/project-1.png"
+    "imageUrl": "/assets/project-1.png",
+    "highlights": [
+      "Compared XGBoost, LightGBM, CatBoost, BERT, LSTM, and Transformers on behavioral and actigraphy data; LightGBM led at QWK 0.52."
+    ]
   },
   {
     "id": "customer-retention",
     "title": "AI-Driven Customer Retention Model for E-Commerce",
     "description": "Developed ML models using XGBoost and Random Forest to predict customer churn with 92% accuracy. Implemented Flask API for real-time predictions.",
-    "technologies": ["Python", "XGBoost", "Random Forest", "Flask", "SQL"],
+    "technologies": [
+      "Python",
+      "XGBoost",
+      "Random Forest",
+      "Flask",
+      "SQL"
+    ],
     "category": "Machine Learning",
     "date": "2024-08",
     "dateRange": "Aug 2024 - Dec 2024",
@@ -27,7 +150,12 @@
     "id": "climate-resilience",
     "title": "Climate Resilience Prediction Model",
     "description": "Built ML models to predict climate-related risks and resilience factors using environmental data.",
-    "technologies": ["Python", "Scikit-Learn", "Pandas", "Data Visualization"],
+    "technologies": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "Data Visualization"
+    ],
     "category": "Machine Learning",
     "date": "2024-08",
     "dateRange": "Aug 2024 - Dec 2024",
@@ -39,7 +167,13 @@
     "id": "smart-inventory",
     "title": "Smart Inventory Management System with IoT & AI",
     "description": "Developed IoT-enabled inventory system with AI-powered demand forecasting and automated reordering.",
-    "technologies": ["Python", "IoT", "Machine Learning", "Flask", "MongoDB"],
+    "technologies": [
+      "Python",
+      "IoT",
+      "Machine Learning",
+      "Flask",
+      "MongoDB"
+    ],
     "category": "IoT",
     "date": "2024-08",
     "dateRange": "Aug 2024 - Dec 2024",
@@ -51,7 +185,13 @@
     "id": "digital-financial-platform",
     "title": "Digital Financial Platform for Logistics",
     "description": "Built full-stack financial platform for logistics companies with payment processing and analytics.",
-    "technologies": ["React", "Node.js", "MongoDB", "Stripe API", "AWS"],
+    "technologies": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Stripe API",
+      "AWS"
+    ],
     "category": "Web Development",
     "date": "2024-02",
     "dateRange": "Feb 2024 - Jul 2024",
@@ -63,7 +203,13 @@
     "id": "ai-learning-platform",
     "title": "AI-Powered Personalized Learning Platform",
     "description": "Created adaptive learning platform using AI to personalize content and track student progress.",
-    "technologies": ["Python", "TensorFlow", "React", "Node.js", "PostgreSQL"],
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
     "category": "AI/NLP",
     "date": "2024-01",
     "dateRange": "Jan 2024 - May 2024",
@@ -75,19 +221,34 @@
     "id": "kafka-stock-analysis",
     "title": "Real-Time Stock Market Data Analysis Using Kafka",
     "description": "Built real-time data pipeline using Apache Kafka for stock market analysis and visualization.",
-    "technologies": ["Python", "Apache Kafka", "Spark", "AWS", "Tableau"],
+    "technologies": [
+      "Python",
+      "Apache Kafka",
+      "Spark",
+      "AWS",
+      "Tableau"
+    ],
     "category": "Data Engineering",
     "date": "2024-01",
     "dateRange": "Jan 2024 - Apr 2024",
     "githubUrl": "https://github.com/PradeepSomasundaram1512/Real-Time-Stock-Market-Data-Analysis-Using-Kafka",
     "featured": true,
-    "imageUrl": "/assets/project-1.png"
+    "imageUrl": "/assets/project-1.png",
+    "highlights": [
+      "Built a Kafka and Spark Streaming pipeline for stock data with ML anomaly detection using XGBoost and deep learning."
+    ]
   },
   {
     "id": "multi-channel-analytics",
     "title": "Multi-Channel Data Integration & Analytics",
     "description": "Integrated data from multiple channels into unified analytics platform with ETL pipelines.",
-    "technologies": ["Python", "SQL", "AWS", "Power BI", "ETL"],
+    "technologies": [
+      "Python",
+      "SQL",
+      "AWS",
+      "Power BI",
+      "ETL"
+    ],
     "category": "Data Engineering",
     "date": "2023-08",
     "dateRange": "Aug 2023 - Jan 2024",
@@ -99,7 +260,13 @@
     "id": "healthcare-chatbot",
     "title": "AI-Powered Chatbot for Healthcare Assistance",
     "description": "Developed intelligent chatbot using GPT-4 and BERT for healthcare queries and assistance.",
-    "technologies": ["Python", "GPT-4", "BERT", "Flask", "React"],
+    "technologies": [
+      "Python",
+      "GPT-4",
+      "BERT",
+      "Flask",
+      "React"
+    ],
     "category": "AI/NLP",
     "date": "2023-08",
     "dateRange": "Aug 2023 - Dec 2023",
@@ -111,7 +278,13 @@
     "id": "distributed-pipeline",
     "title": "Distributed Data Processing Pipeline",
     "description": "Built scalable distributed data processing pipeline using Spark and AWS.",
-    "technologies": ["Python", "Apache Spark", "AWS", "Scala", "Hadoop"],
+    "technologies": [
+      "Python",
+      "Apache Spark",
+      "AWS",
+      "Scala",
+      "Hadoop"
+    ],
     "category": "Data Engineering",
     "date": "2023-08",
     "dateRange": "Aug 2023 - Dec 2023",
@@ -123,7 +296,12 @@
     "id": "patient-survival",
     "title": "Patient Survival Analysis",
     "description": "Analyzed patient survival data using statistical models and machine learning techniques.",
-    "technologies": ["Python", "Scikit-Learn", "Pandas", "Survival Analysis"],
+    "technologies": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "Survival Analysis"
+    ],
     "category": "Machine Learning",
     "date": "2023-08",
     "dateRange": "Aug 2023 - Dec 2023",
@@ -135,7 +313,12 @@
     "id": "sales-prediction",
     "title": "Sales Prediction",
     "description": "Built predictive models for sales forecasting using time series analysis and ML algorithms.",
-    "technologies": ["Python", "XGBoost", "Time Series", "Pandas"],
+    "technologies": [
+      "Python",
+      "XGBoost",
+      "Time Series",
+      "Pandas"
+    ],
     "category": "Machine Learning",
     "date": "2023-08",
     "dateRange": "Aug 2023 - Dec 2023",
@@ -147,24 +330,105 @@
     "id": "fraud-detection",
     "title": "Fraud Detection in Transactional Data",
     "description": "Developed anomaly detection system for identifying fraudulent transactions using ML.",
-    "technologies": ["Python", "Scikit-Learn", "Neural Networks", "SQL"],
+    "technologies": [
+      "Python",
+      "Scikit-Learn",
+      "Neural Networks",
+      "SQL"
+    ],
     "category": "Machine Learning",
     "date": "2023-01",
     "dateRange": "Jan 2023 - Mar 2023",
     "githubUrl": "https://github.com/PradeepSomasundaram1512/Fraud-Detection-in-Transactional-Data",
     "featured": false,
-    "imageUrl": "/assets/project-1.png"
+    "imageUrl": "/assets/project-1.png",
+    "highlights": [
+      "Built fraud detection with Isolation Forest and Autoencoders on a Kafka and AWS workflow."
+    ]
   },
   {
     "id": "digit-recognition",
     "title": "Handwritten Digit Recognition System",
     "description": "Built CNN-based system for recognizing handwritten digits with 98% accuracy.",
-    "technologies": ["Python", "TensorFlow", "CNN", "Keras"],
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "CNN",
+      "Keras"
+    ],
     "category": "Machine Learning",
     "date": "2022-08",
     "dateRange": "Aug 2022 - Dec 2022",
     "githubUrl": "https://github.com/PradeepSomasundaram1512/Hand-Written-Digit-Recognition",
     "featured": false,
     "imageUrl": "/assets/project-2.png"
+  },
+  {
+    "id": "telehealth-trends-dashboard",
+    "title": "TeleHealth Trends Dashboard",
+    "description": "Interactive Power BI dashboards built on a healthcare dataset to surface telehealth trends, with the report file, source dataset and dashboard screenshots in the repository.",
+    "technologies": [
+      "Power BI",
+      "Excel",
+      "Data Visualization"
+    ],
+    "category": "Analytics & BI",
+    "date": "2025-05",
+    "dateRange": "May 2025",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/TeleHealth-Trends-Dashboard",
+    "featured": false,
+    "imageUrl": ""
+  },
+  {
+    "id": "customer-retention-dashboard",
+    "title": "Customer Retention Dashboard with Predictive Insights",
+    "description": "Power BI dashboards for customer churn and customer risk analysis, built on a customer-churn dataset to show where retention is at risk.",
+    "technologies": [
+      "Power BI",
+      "Excel",
+      "Data Visualization"
+    ],
+    "category": "Analytics & BI",
+    "date": "2025-05",
+    "dateRange": "May 2025",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/Customer-Retention-Dashboard-with-Predictive-Insights",
+    "featured": false,
+    "imageUrl": ""
+  },
+  {
+    "id": "revenue-profitability-dashboard",
+    "title": "Revenue & Profitability Dashboard (Global Superstore)",
+    "description": "An interactive Power BI sales dashboard on the Global Superstore dataset: data cleaned and transformed with Power Query, calculated measures and columns written in DAX, and cards, charts and slicers so end users can read the insights easily.",
+    "technologies": [
+      "Power BI",
+      "Power Query",
+      "DAX",
+      "Excel"
+    ],
+    "category": "Analytics & BI",
+    "date": "2025-05",
+    "dateRange": "May 2025",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/Real-Time-Revenue-Profitability-Dashboard",
+    "featured": false,
+    "imageUrl": ""
+  },
+  {
+    "id": "pharma-process-optimization",
+    "title": "Pharmaceutical Process Modeling and Optimization",
+    "description": "Analysis of pharmaceutical supply-chain transaction data to understand industry dynamics, with promotion, geospatial and time-series analysis, forecasting and XGBoost models, an optimization model and a small GUI, used to recommend promotion strategies.",
+    "technologies": [
+      "Python",
+      "Jupyter Notebook",
+      "XGBoost",
+      "Time-Series Analysis",
+      "Geospatial Analysis",
+      "Optimization"
+    ],
+    "category": "Machine Learning",
+    "date": "2025-05",
+    "dateRange": "May 2025",
+    "githubUrl": "https://github.com/PradeepSomasundaram1512/Pharmaceutical-Process---Modeling-and-Optimization-",
+    "featured": false,
+    "imageUrl": ""
   }
 ]

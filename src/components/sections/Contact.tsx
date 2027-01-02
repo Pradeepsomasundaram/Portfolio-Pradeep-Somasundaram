@@ -3,6 +3,7 @@ import { AnimatedSection, Card } from '../ui';
 import { HiMail, HiLocationMarker, HiSparkles } from 'react-icons/hi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { motion } from 'framer-motion';
+import aboutData from '../../data/about.json';
 
 const contactInfo = [
   {
@@ -14,7 +15,7 @@ const contactInfo = [
   {
     icon: HiLocationMarker,
     label: 'Location',
-    value: 'Dallas, Texas',
+    value: aboutData.location,
   },
 ];
 
