@@ -176,12 +176,11 @@ export const Hero = () => {
 
         {/* Stats Counters */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-12 border-t border-gray-200 dark:border-white/10"
+          className="grid grid-cols-3 gap-3 md:gap-8 mt-16 pt-12 border-t border-gray-200 dark:border-white/10"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          <CounterAnimation end={6} suffix="+" label="Years Experience" />
           <CounterAnimation end={projectsData.length} label="Projects" />
           <CounterAnimation end={published.length} label="Publications" />
           <CounterAnimation end={certificationsData.length} label="Certifications" />

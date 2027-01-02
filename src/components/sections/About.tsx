@@ -5,7 +5,6 @@ import certificationsData from '../../data/certifications.json';
 import projectsData from '../../data/projects.json';
 
 const stats = [
-  { label: 'Years Experience', value: aboutData.stats.yearsExperience },
   { label: 'Projects', value: String(projectsData.length) },
   { label: 'Skills Mastered', value: aboutData.stats.skillsLearned },
   { label: 'Certifications', value: String(certificationsData.length) },
@@ -67,14 +66,14 @@ export const About = () => {
               )}
 
               {/* Stats Grid */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 {stats.map((stat, index) => (
-                  <Card key={index} hover={false}>
+                  <Card key={index} hover={false} className="h-full !px-1 sm:!px-6">
                     <div className="text-center">
                       <h3 className="text-3xl font-bold text-primary mb-2">
                         {stat.value}
                       </h3>
-                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                      <p className="text-[11px] sm:text-sm text-gray-600 dark:text-gray-300">
                         {stat.label}
                       </p>
                     </div>

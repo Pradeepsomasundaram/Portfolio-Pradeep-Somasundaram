@@ -235,8 +235,7 @@
     "featured": true,
     "imageUrl": "/assets/project-1.png",
     "highlights": [
-      "Built a Kafka and Spark Streaming pipeline for stock data with ML anomaly detection using XGBoost and deep learning.",
-      "Designed the pipeline for millions of events per second, with streaming ingestion and anomaly scoring."
+      "Built a Kafka and Spark Streaming pipeline for stock data with ML anomaly detection using XGBoost and deep learning."
     ]
   },
   {
@@ -344,7 +343,7 @@
     "featured": false,
     "imageUrl": "/assets/project-1.png",
     "highlights": [
-      "Built fraud detection with Isolation Forest and Autoencoders on a Kafka and AWS workflow, with about 30% fewer fraudulent occurrences."
+      "Built fraud detection with Isolation Forest and Autoencoders on a Kafka and AWS workflow."
     ]
   },
   {

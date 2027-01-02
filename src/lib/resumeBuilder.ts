@@ -77,7 +77,7 @@ export function buildTailoredResumeHtml(jdText: string): string {
 <div class="contact">${esc(social.email)} · ${esc(social.linkedin.replace('https://www.', ''))} · ${esc(social.github.replace('https://', ''))}</div>
 
 <h2>Profile</h2>
-<p>${esc(aboutData.roles[0])} with ${esc(aboutData.stats.yearsExperience)} years across data science, data engineering and AI/ML. ${esc(aboutData.bio)}.${focus ? ` Relevant strengths for this role: ${esc(focus)}.` : ''}</p>
+<p>${esc(aboutData.roles[0])} working across data science, data engineering and AI/ML. ${esc(aboutData.bio)}.${focus ? ` Relevant strengths for this role: ${esc(focus)}.` : ''}</p>
 
 <h2>Skills</h2>
 <div class="skills">${skillGroups
@@ -111,7 +111,7 @@ ${educationData
     .join('')}
 
 <h2>Certifications</h2>
-<p class="small">${certificationsData.slice(0, 6).map((c) => `${esc(c.name)} (${esc(c.issuer)}, ${esc(c.date)})`).join(' · ')}</p>
+<p class="small">${certificationsData.slice(0, 6).map((c) => `${esc(c.name)} (${esc([c.issuer, c.date].filter(Boolean).join(', '))})`).join(' · ')}</p>
 </body></html>`;
 }
 

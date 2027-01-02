@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { PDFParse } from 'pdf-parse';
 
 const FUNCTION = '**/.netlify/functions/assistant';
 
@@ -164,15 +165,19 @@ test('the newest certifications link to their public verification pages', async 
   const section = page.locator('#certifications');
   const verify = section.getByRole('link', { name: /^Verify credential:/ });
 
-  // The four newest (all verifiable) are visible before expanding
+  // The first four (all verifiable) are visible before expanding
   await expect(verify).toHaveCount(4);
   await expect(section.getByRole('link', { name: 'Verify credential: AWS Certified Generative AI Developer - Professional' })).toHaveAttribute(
     'href',
     'https://www.credly.com/badges/97ac71bf-7270-4865-ae3e-42a03ead7d8f'
   );
-  await expect(section.getByRole('link', { name: 'Verify credential: Microsoft Certified: Power Platform Developer Associate' })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: 'Verify credential: Claude Certified Architect - Professional' })).toHaveAttribute(
     'href',
-    'https://learn.microsoft.com/en-us/users/pradeepsomasundaram-3112/credentials/f3cc288a3a8849a'
+    'https://www.credly.com/badges/858af7ec-41ee-4772-841e-4ab25c1dc44d'
+  );
+  await expect(section.getByRole('link', { name: 'Verify credential: Microsoft Certified: Agentic AI Business Solutions Architect Expert' })).toHaveAttribute(
+    'href',
+    'https://learn.microsoft.com/en-us/users/pradeepsomasundaram-3112/credentials/ee7263342f80c050'
   );
   // Links name the platform they verify on
   await expect(section.getByText('Verify on Credly').first()).toBeVisible();
@@ -186,8 +191,8 @@ test('the newest certifications link to their public verification pages', async 
 
   // Expanding reveals the older ones; only the AWS Academy badge among them has a public link
   await section.getByRole('button', { name: /^Show \d+ more/ }).click();
-  await expect(section.getByRole('heading', { level: 3 })).toHaveCount(10);
-  await expect(verify).toHaveCount(5);
+  await expect(section.getByRole('heading', { level: 3 })).toHaveCount(12);
+  await expect(verify).toHaveCount(6);
 });
 
 test('the hero has one clear headline, two actions and a visible email', async ({ page }) => {
@@ -330,7 +335,7 @@ test('the hero counts come from the data, and only published papers count as pub
   // sit side by side with no space between them ("22Projects2Publications"), hence the lookbehinds.
   await expect(hero).toContainText(/(?<!\d)22\s*Projects/i, { timeout: 10_000 });
   await expect(hero).toContainText(/(?<!\d)2\s*Publications/i);
-  await expect(hero).toContainText(/(?<!\d)10\s*Certifications/i);
+  await expect(hero).toContainText(/(?<!\d)12\s*Certifications/i);
   // Five papers are listed, but only two are published
   await expect(hero).not.toContainText(/(?<!\d)5\s*Publications/i);
 });
@@ -375,6 +380,30 @@ test('the built-in assistant describes unpublished papers by their status', asyn
   await expect(dialog).toContainText('Accepted at ICAIET-2027');
   await expect(dialog).toContainText('Submitted to AIEI 2027');
   await expect(dialog).not.toContainText(/\b5 peer-reviewed/);
+});
+
+test('the site states no years of experience, gives McKinney as home and keeps all seven roles', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#hero')).toContainText(/(?<!\d)12\s*Certifications/i, { timeout: 10_000 });
+  await expect(page.locator('body')).not.toContainText(/years?[ -](of )?experience/i);
+  await expect(page.locator('#contact')).toContainText('McKinney, Texas');
+  await expect(page.locator('#contact')).not.toContainText('Dallas');
+  const experience = page.locator('#experience');
+  // Where the job is stays separate from where he lives
+  await expect(experience).toContainText('Dallas, Texas');
+  await expect(experience).toContainText('proof-of-concept five-agent LangGraph workflow');
+  for (const company of ['Cognizant', 'Beauty Manufacturing', 'Chicago Education', 'KaaShiv', 'IBM', 'Shree Kay Vee']) {
+    await expect(experience).toContainText(company);
+  }
+});
+
+test('the downloadable resume has the corrected wording', async ({ request }) => {
+  const res = await request.get('/assets/Pradeep_Somasundaram_Res.pdf');
+  const parser = new PDFParse({ data: await res.body() });
+  const text = (await parser.getText()).text.replace(/\s+/g, ' ');
+  await parser.destroy();
+  expect(text).toContain('Pradeep Somasundaram');
+  expect(text).not.toMatch(/cloud architect|100% of loads|fraudulent occurrences|millions of events/i);
 });
 
 test.describe('phone layout', () => {
